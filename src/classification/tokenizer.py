@@ -1,5 +1,5 @@
 import re
-from collections import counter
+from collections import Counter
 
 import torch
 
