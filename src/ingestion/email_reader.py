@@ -44,7 +44,7 @@ class EmailReader:
         if limit <= 0:
             raise ValueError("Limit must be positive")
 
-        status, _ self.connection.select(
+        status, _ = self.connection.select(
             folder,
             readonly=True
         )
