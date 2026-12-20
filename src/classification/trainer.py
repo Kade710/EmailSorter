@@ -1,4 +1,4 @@
-import torch 
+import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
@@ -11,10 +11,10 @@ class EmailTrainer:
         tokenizer: EmailTokenizer,
         learning_rate: float = 0.001
     ):
-        self.tokenizer = tokenizer,
+        self.tokenizer = tokenizer
 
         self.device = torch.device(
-            "cuda" if torch.cuda.is_available else "cpu"
+            "cuda" if torch.cuda.is_available() else "cpu"
         )
 
         self.model = EmailClassifierModel(
@@ -36,7 +36,7 @@ class EmailTrainer:
         batch_size: int = 32
     ) -> list[float]:
 
-        features = self.tokenizer.enocode_batch(texts)
+        features = self.tokenizer.encode_batch(texts)
 
         targets = torch.tensor(
             labels,
