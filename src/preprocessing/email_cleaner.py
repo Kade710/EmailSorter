@@ -20,7 +20,7 @@ def clean_text(text: str) -> str:
     # Remove excessive whitespace
     text = re.sub(r"\s+", " ", text)
     
-    return text.strip
+    return text.strip()
 
 def clean_email(message: dict) -> dict:
     cleaned = message.copy()
