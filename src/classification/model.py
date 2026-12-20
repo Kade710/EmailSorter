@@ -10,7 +10,7 @@ class EmailClassifierModel(nn.Module):
     ):
         super().__init__()
 
-        self.network = nn.Squential(
+        self.network = nn.Sequential(
             nn.Linear(input_size, hidden_size),
             nn.ReLU(),
             nn.Dropout(0.2),
