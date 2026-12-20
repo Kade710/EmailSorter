@@ -6,7 +6,7 @@ class EmailClassifierModel(nn.Module):
         self,
         input_size: int,
         hidden_size: int = 128,
-        num_classes: int = 2      
+        num_classes: int = 2
     ):
         super().__init__()
 
@@ -16,6 +16,7 @@ class EmailClassifierModel(nn.Module):
             nn.Dropout(0.2),
             nn.Linear(hidden_size, num_classes)
         )
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.network
+        return self.network(x)
     
