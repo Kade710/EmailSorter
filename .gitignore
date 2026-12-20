@@ -155,3 +155,35 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# PyTorch models
+models/*
+!models/.gitkeep
+
+# Private email datasets
+datasets/*
+!datasets/.gitkeep
+
+# Spam and security logs
+logs/*
+!logs/.gitkeep
+
+# Local database
+database/*
+!database/.gitkeep
+
+# Credentials and authentication
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
