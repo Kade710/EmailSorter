@@ -1,7 +1,7 @@
 import torch
 from torch import nn
 
-class EmailClassifierModel(nn.Model):
+class EmailClassifierModel(nn.Module):
     def __init__(
         self,
         input_size: int,
