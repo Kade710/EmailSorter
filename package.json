@@ -1,1 +1,32 @@
-
+{
+  "name": "emailsorter",
+  "description": "AI-powered email classification and spam detection",
+  "version": "1.0.0",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "logger": "tsx typescript/logger.ts",
+    "report": "tsx typescript/dashboard.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kade710/EmailSorter.git"
+  },
+  "keywords": [],
+  "author": "ZeroPower-X Consulting LLC",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Kade710/EmailSorter/issues"
+  },
+  "homepage": "https://github.com/Kade710/EmailSorter#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}
