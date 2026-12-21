@@ -200,3 +200,5 @@ datasets/processed/*.csv
 # Trained model checkpoints
 models/*.pt
 
+# Local IDE configuration
+.vscode/
