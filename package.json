@@ -24,7 +24,7 @@
   },
   "homepage": "https://github.com/Kade710/EmailSorter#readme",
   "devDependencies": {
-    "@types/node": "^26.6.12",
+    "@types/node": "^18.19.130",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
