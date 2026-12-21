@@ -17,7 +17,7 @@ def parse_email(raw_email: bytes) -> dict:
         "sender": str(message.get("From", "")),
         "recipient": str(message.get("To", "")),
         "subject": str(message.get("Subject", "")),
-        "body": body.get_content() if body else "",
+        "body": decode_body(body) if body is not None else "",
         "headers": [
             (key, str(value))
             for key, value in message.items()
