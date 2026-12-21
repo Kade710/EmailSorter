@@ -11,6 +11,7 @@ class EmailTrainer:
         self,
         tokenizer: EmailTokenizer,
         learning_rate: float = 0.001
+        class_weight: torch.Tensor | None = None
     ):
         self.tokenizer = tokenizer
 
@@ -22,7 +23,12 @@ class EmailTrainer:
             input_size=tokenizer.vocab_size
         ).to(self.device)
 
-        self.criterion = nn.CrossEntropyLoss()
+        if class_weights is not None:
+            class_weights = class_weights.to(self.device)
+
+        self.criterion = nn.CrossEntropyLoss(
+            weight=class_weights
+        )
 
         self.optimizer = torch.optim.Adam(
             self.model.parameters(),
