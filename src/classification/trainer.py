@@ -10,7 +10,7 @@ class EmailTrainer:
     def __init__(
         self,
         tokenizer: EmailTokenizer,
-        learning_rate: float = 0.001
+        learning_rate: float = 0.001,
         class_weight: torch.Tensor | None = None
     ):
         self.tokenizer = tokenizer
