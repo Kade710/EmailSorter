@@ -27,3 +27,26 @@ def parse_email(raw_email: bytes) -> dict:
 def parse_email_file(file_path: str) -> dict:
     raw_email = Path(file_path).read_bytes()
     return parse_email(raw_email)
+
+def decode_body(part) -> str:
+    try:
+        content = part.get_content()
+
+        if isinstance(content, str):
+            return content
+
+    except (LookupError, UnicodeError):
+        pass
+
+    payload = part.get_payload(decode=True)
+
+    if payload is None:
+        return ""
+
+    charset = part.get_content_charset() or "utf-8"
+
+    try:
+        return payload.decode(charset, errors="replace")
+
+    except (LookupError, UnicodeError):
+        return payload.decode("utf-8", errors="replace")
