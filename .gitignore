@@ -187,3 +187,15 @@ database/*
 !.env.example
 credentials.json
 token.json
+
+# Email datasets
+datasets/raw/ham/*
+datasets/raw/spam/*
+!datasets/raw/ham/.gitkeep
+!datasets/raw/spam/.gitkeep
+
+# Processed email data
+datasets/processed/*.csv
+
+# Trained model checkpoints
+models/*.pt
