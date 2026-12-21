@@ -5,6 +5,7 @@ from torch.utils.data import DataLoader, TensorDataset
 from .model import EmailClassifierModel
 from .tokenizer import EmailTokenizer
 
+from pathlib import Path
 class EmailTrainer:
     def __init__(
         self,
@@ -80,3 +81,71 @@ class EmailTrainer:
             )
 
         return history
+    
+    def evaluate(
+                self,
+                texts: list[str],
+                labels: list[int]
+        ) -> dict:
+    
+            if not texts or len(texts) != len(labels):
+                raise ValueError("Invalid evaluation dataset")
+    
+            self.model.eval()
+    
+            features = self.tokenizer.encode_batch(
+                texts
+            ).to(self.device)
+    
+            targets = torch.tensor(
+                labels,
+                dtype=torch.long
+                device=self.device
+            )
+    
+            with torch.inference_mode():
+                outputs = self.model(features)
+    
+                loss = self.criterion(
+                    outputs, targets
+                ).item()
+    
+                predictions = outputs.argmax(dim=1)
+    
+                accuracy = (
+                    predictions == targets
+                ).float().mean().item()
+    
+            return {
+                "loss": loss,
+                "accuracy": accuracy,
+                "correct": int(
+                    (predictions == targets).sum().item()
+                ),
+                "total": len(labels)
+            }
+
+    def save(
+        self,
+        path: str = "models/email_classifer.pt"
+    ) -> None:
+
+        destination = Path(path)
+
+        destination.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        checkpoint = {
+            "model_state_dict": self.model.state_dict(),
+            "vocab": self.tokenizer.vocab,
+            "max_vocab_size": self.tokenizer.max_vocab_size,
+            "input_size": self.tokenizer.vocab_size,
+            "hidden_size": 128,
+            "num_classes": 2
+        }
+
+        torch.save(checkpoint, destination)
+
+        print(f"Model saved to: {destination}")
