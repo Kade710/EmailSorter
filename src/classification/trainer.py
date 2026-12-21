@@ -11,7 +11,7 @@ class EmailTrainer:
         self,
         tokenizer: EmailTokenizer,
         learning_rate: float = 0.001,
-        class_weight: torch.Tensor | None = None
+        class_weights: torch.Tensor | None = None
     ):
         self.tokenizer = tokenizer
 
