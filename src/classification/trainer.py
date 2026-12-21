@@ -99,7 +99,7 @@ class EmailTrainer:
     
             targets = torch.tensor(
                 labels,
-                dtype=torch.long
+                dtype=torch.long,
                 device=self.device
             )
     
