@@ -201,4 +201,4 @@ datasets/processed/*.csv
 models/*.pt
 
 # Local IDE configuration
-.vscode/
+.vscode/.vscode/

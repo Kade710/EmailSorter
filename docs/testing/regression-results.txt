@@ -123,4 +123,4 @@ tests/test_sorting.py::test_original_message_preserved PASSED            [ 98%]
 tests/test_sorting.py::test_sort_batch PASSED                            [ 99%]
 tests/test_sorting.py::test_empty_batch PASSED                           [100%]
 
-============================= 118 passed in 7.45s ==============================
+============================= 118 passed in 7.42s ==============================
