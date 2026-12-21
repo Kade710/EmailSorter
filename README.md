@@ -224,7 +224,7 @@ https://spamassassin.apache.org/old/publiccorpus/
 
 ## Project Status
 
-Version 1.0.0 — Release Candidate
+Version 1.0.0 — Initial Candidate
 
 The core application has completed functional testing, model evaluation, live Gmail integration testing, and automated regression testing.
 

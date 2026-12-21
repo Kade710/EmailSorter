@@ -5,7 +5,7 @@ All notable changes to EmailSorter will be documented in this file.
 
 This project follows Semantic Versioning.
 
-## [1.0.0] - Initial Release
+## [1.0.0] - 2026-12-20
 
 ### Added
 
