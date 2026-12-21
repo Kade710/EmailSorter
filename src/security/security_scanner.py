@@ -24,9 +24,12 @@ class SecurityScanner:
             if link["suspicious"]
         ]
 
-        link_score = sum(
-            link["risk_score"]
-            for link in suspicious_links
+        link_score = max(
+            (
+                link["risk_score"]
+                for link in suspicious_links
+            ),
+            default=0
         )
 
         phishing_score = phishing["risk_score"]
