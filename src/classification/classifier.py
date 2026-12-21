@@ -6,7 +6,7 @@ from .tokenizer import EmailTokenizer
 class EmailClassifier:
     def __init__(
         self,
-        model_path: str = "models/email_classifer.pt"      
+        model_path: str = "models/email_classifier.pt"
     ):
         self.device = torch.device(
             "cuda" if torch.cuda.is_available() else "cpu"
@@ -44,7 +44,7 @@ class EmailClassifier:
         with torch.inference_mode():
             outputs = self.model(features)
 
-            probabilites = torch.softmax(
+            probabilities = torch.softmax(
                 outputs, dim=1
             )
 
